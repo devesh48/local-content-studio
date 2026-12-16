@@ -1,0 +1,73 @@
+{
+  "title": "How to Build a PC",
+  "comment": "Building your first PC? Start here. Budget first, parts second, screwdriver last.",
+  "hashtags": "pcbuild gamingpc techtok",
+  "voice_style": "calm tutorial",
+  "scenes": [
+    {
+      "heading": "Step 1: Budget and use case first",
+      "narration": "First decide your budget and main use: gaming, work, or both. This decides every part you buy.",
+      "nodes": [
+        "Set total budget",
+        "Gaming, work, or both?",
+        "Monitor resolution + refresh rate",
+        "Spend most on the GPU for gaming"
+      ]
+    },
+    {
+      "heading": "Step 2: The parts you need",
+      "narration": "A PC needs nine parts. The CPU is the brain, the GPU draws the games, and RAM is short-term memory.",
+      "nodes": [
+        "CPU (brain) + cooler",
+        "Motherboard (connects everything)",
+        "RAM (short-term memory)",
+        "GPU (graphics card)",
+        "SSD (storage)",
+        "PSU, case, fans"
+      ]
+    },
+    {
+      "heading": "Step 3: Check compatibility",
+      "narration": "Before buying, check four things match, or parts physically will not fit or work together.",
+      "nodes": [
+        "CPU socket = motherboard socket",
+        "RAM generation: DDR4 or DDR5",
+        "PSU wattage covers CPU + GPU",
+        "GPU length fits inside case",
+        "Cooler height fits case width"
+      ]
+    },
+    {
+      "heading": "Step 4: Assembly order",
+      "narration": "Build outside the case first. CPU, cooler, RAM and SSD go on the motherboard, then everything goes in.",
+      "nodes": [
+        "CPU + cooler on motherboard",
+        "RAM in slots 2 and 4",
+        "M.2 SSD under its heatsink",
+        "Motherboard into case",
+        "PSU in, cables routed",
+        "GPU into top PCIe slot"
+      ]
+    },
+    {
+      "heading": "Step 5: Airflow direction",
+      "narration": "Fans have a direction. Cool air in at the front and bottom, hot air out the back and top.",
+      "nodes": [
+        "Front fans: intake (air in)",
+        "Bottom fans: intake",
+        "Rear fan: exhaust (air out)",
+        "Top fans: exhaust"
+      ]
+    },
+    {
+      "heading": "Step 6: First boot checklist",
+      "narration": "First boot: plug the display into the GPU, not the motherboard. Then enable XMP and install drivers.",
+      "nodes": [
+        "Display cable into GPU",
+        "Enable XMP / EXPO in BIOS",
+        "Install Windows + GPU drivers",
+        "Check CPU and GPU temps"
+      ]
+    }
+  ]
+}
