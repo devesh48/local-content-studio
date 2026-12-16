@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">FFmpeg Studio Local dashboard overview</title>
+  <desc id="desc">Stylized illustration of the dashboard: header with upload, FFmpeg CLI and Logs buttons, left navigation, video preview with timeline, inspector panel, and render queue.</desc>
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <radialGradient id="wash" cx="0.85" cy="0" r="0.9">
+      <stop offset="0" stop-color="#164e63" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#2e1065" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#0b0e14" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .bg{fill:#0b0e14}.panel{fill:#121721;stroke:#263042}.panel2{fill:#171e2c;stroke:#263042}
+      .txt{fill:#e6edf7;font-family:Segoe UI,Arial,sans-serif}.mut{fill:#9fb0c3;font-family:Segoe UI,Arial,sans-serif}
+      .mono{fill:#6ee7b7;font-family:Consolas,monospace}.small{font-size:15px}.mid{font-size:19px}.big{font-size:27px;font-weight:700}
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="675"/>
+  <rect fill="url(#wash)" width="1200" height="675"/>
+  <!-- header -->
+  <rect class="panel" x="0" y="0" width="1200" height="72"/>
+  <rect x="22" y="16" width="40" height="40" rx="11" fill="url(#accent)"/>
+  <path d="M38 27l16 9-16 9z" fill="#0b0e14"/>
+  <text class="txt big" x="76" y="38">FFmpeg Studio <tspan fill="#22d3ee">Local</tspan></text>
+  <text class="mut small" x="77" y="60">built by Devesh</text>
+  <rect x="430" y="20" width="150" height="32" rx="16" fill="#052e22" stroke="#065f46"/>
+  <circle cx="450" cy="36" r="5" fill="#34d399"/>
+  <text class="mono small" x="464" y="41">127.0.0.1:8765</text>
+  <rect class="panel2" x="610" y="17" width="205" height="38" rx="10"/>
+  <text class="mut small" x="626" y="41">my-stream.mp4 · 1920×1080</text>
+  <rect x="830" y="14" width="168" height="44" rx="11" fill="url(#accent)"/>
+  <text x="852" y="42" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#0b0e14">Upload Source Video</text>
+  <rect class="panel2" x="1012" y="14" width="82" height="44" rx="11"/>
+  <text class="txt small" x="1026" y="42">FFmpeg CLI</text>
+  <rect class="panel2" x="1106" y="14" width="72" height="44" rx="11"/>
+  <text class="txt small" x="1128" y="42">Logs</text>
+  <!-- progress -->
+  <rect x="0" y="72" width="1200" height="26" fill="#0e1420"/>
+  <rect x="22" y="82" width="820" height="7" rx="3.5" fill="#263042"/>
+  <rect x="22" y="82" width="525" height="7" rx="3.5" fill="url(#accent)"/>
+  <text class="mut small" x="862" y="90">Rendering clip 2 of 3 · 64% · ETA 0:18</text>
+  <!-- left nav -->
+  <rect class="panel" x="18" y="116" width="212" height="470" rx="16"/>
+  <g font-family="Segoe UI,Arial,sans-serif" font-size="17">
+    <rect x="32" y="134" width="184" height="56" rx="12" fill="#1b2740" stroke="#22d3ee"/>
+    <rect x="46" y="148" width="28" height="28" rx="8" fill="url(#accent)"/>
+    <text class="txt" x="86" y="159">Manual Clipper</text><text class="mut" font-size="13" x="86" y="179">trim · formats · render</text>
+    <text class="txt" x="86" y="229">AI Auto Clipper</text><text class="mut" font-size="13" x="86" y="249">loud moments · batch</text>
+    <rect x="46" y="204" width="28" height="28" rx="8" fill="#263042"/>
+    <text class="txt" x="86" y="299">Filters &amp; Audio</text><text class="mut" font-size="13" x="86" y="319">color · captions · speed</text>
+    <rect x="46" y="274" width="28" height="28" rx="8" fill="#263042"/>
+    <text class="txt" x="86" y="369">Faceless Explainer</text><text class="mut" font-size="13" x="86" y="389">diagram · narration</text>
+    <rect x="46" y="344" width="28" height="28" rx="8" fill="#263042"/>
+    <text class="txt" x="86" y="439">Render Queue</text><text class="mut" font-size="13" x="86" y="459">preview · download</text>
+    <rect x="46" y="414" width="28" height="28" rx="8" fill="#263042"/>
+    <text class="txt" x="86" y="509">Gallery</text><text class="mut" font-size="13" x="86" y="529">projects · ZIP</text>
+    <rect x="46" y="484" width="28" height="28" rx="8" fill="#263042"/>
+  </g>
+  <!-- preview -->
+  <rect class="panel" x="248" y="116" width="600" height="470" rx="16"/>
+  <rect x="272" y="140" width="552" height="300" rx="12" fill="#05070b" stroke="#263042"/>
+  <rect x="488" y="140" width="120" height="300" fill="#131b2c"/>
+  <path d="M535 258l52 32-52 32z" fill="url(#accent)"/>
+  <text class="mut small" x="286" y="166">9:16 preview</text>
+  <g fill="#2b3a55">
+    <rect x="272" y="466" width="552" height="44" rx="9" fill="#0e1420" stroke="#263042"/>
+    <path d="M282 488h22l8-14 10 26 9-18 7 6h30l8-20 11 34 9-14h34l7-10 9 18 8-8h38l9-16 10 28 8-12h34l8-8 9 14 8-6h36l8-18 10 30 9-12h36l7-9 9 15 8-6h34l8-14 10 24 8-10h28" fill="none" stroke="#22d3ee" stroke-width="3"/>
+  </g>
+  <rect x="430" y="460" width="150" height="56" rx="7" fill="none" stroke="#a78bfa" stroke-width="3"/>
+  <text class="mut small" x="272" y="545">0:20</text><text class="mut small" x="548" y="545">in 0:20 · out 0:30</text><text class="mut small" x="786" y="545">1:12</text>
+  <!-- inspector -->
+  <rect class="panel" x="866" y="116" width="316" height="470" rx="16"/>
+  <text class="txt mid" x="892" y="152" font-weight="700">Inspector</text>
+  <text class="mut small" x="892" y="188">Formats</text>
+  <rect x="892" y="200" width="126" height="42" rx="10" fill="#1b2740" stroke="#22d3ee"/>
+  <text class="txt small" x="914" y="227">✓ 9:16 vertical</text>
+  <rect class="panel2" x="1032" y="200" width="124" height="42" rx="10"/>
+  <text class="mut small" x="1056" y="227">16:9 landscape</text>
+  <text class="mut small" x="892" y="282">Thumbnail filmstrip</text>
+  <g>
+    <rect x="892" y="294" width="58" height="82" rx="8" fill="#1e293b"/><rect x="958" y="294" width="58" height="82" rx="8" fill="#164e63" stroke="#22d3ee" stroke-width="3"/>
+    <rect x="1024" y="294" width="58" height="82" rx="8" fill="#2e1065"/><rect x="1090" y="294" width="58" height="82" rx="8" fill="#1e293b"/>
+  </g>
+  <text class="mut small" x="892" y="416">Quality · 720p fast / 1080p final</text>
+  <rect x="892" y="438" width="264" height="52" rx="12" fill="url(#accent)"/>
+  <text x="972" y="471" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#0b0e14">Render clip</text>
+  <rect class="panel2" x="892" y="506" width="126" height="42" rx="10"/><text class="txt small" x="922" y="533">MP3 audio</text>
+  <rect class="panel2" x="1030" y="506" width="126" height="42" rx="10"/><text class="txt small" x="1066" y="533">Export GIF</text>
+  <!-- queue strip -->
+  <rect class="panel" x="18" y="602" width="1164" height="56" rx="14"/>
+  <text class="txt small" x="40" y="637">Render Queue</text>
+  <text class="mut small" x="180" y="637">clip-01 · done · 8.4 MB</text>
+  <rect x="390" y="620" width="300" height="8" rx="4" fill="#263042"/><rect x="390" y="620" width="192" height="8" rx="4" fill="url(#accent)"/>
+  <text class="mut small" x="710" y="637">clip-02 · rendering 64%</text>
+  <text class="mut small" x="950" y="637">▶ preview  ⬇ download  ZIP  🗑 delete</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">FFmpeg Studio Local workflow</title>
+  <desc id="desc">Upload a source video, clip manually or find loud moments, apply filters and audio edits, render through the queue, then post manually with ready-made post text.</desc>
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <style>
+      .bg{fill:#0b0e14}.card{fill:#121721;stroke:#263042}
+      .txt{fill:#e6edf7;font-family:Segoe UI,Arial,sans-serif}.mut{fill:#9fb0c3;font-family:Segoe UI,Arial,sans-serif}
+      .h{font-size:21px;font-weight:700}.s{font-size:15px}
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="360"/>
+  <text class="txt" x="40" y="52" font-size="28" font-weight="700">From source video to post-ready clip</text>
+  <text class="mut s" x="40" y="80">Everything renders locally on your PC. You review, download, and post manually — no accounts, no API keys.</text>
+  <g>
+    <rect class="card" x="40" y="118" width="196" height="170" rx="16"/>
+    <rect x="62" y="140" width="42" height="42" rx="11" fill="url(#accent)"/><text x="76" y="169" font-size="22" font-weight="700" fill="#0b0e14" font-family="Segoe UI,Arial">1</text>
+    <text class="txt h" x="62" y="222">Upload</text>
+    <text class="mut s" x="62" y="250">Source video lands</text><text class="mut s" x="62" y="272">in input/ with probe</text><text class="mut s" x="62" y="294">info in the header.</text>
+    <path d="M244 203h34m-12-10 12 10-12 10" stroke="#22d3ee" stroke-width="4" fill="none"/>
+    <rect class="card" x="286" y="118" width="196" height="170" rx="16"/>
+    <rect x="308" y="140" width="42" height="42" rx="11" fill="url(#accent)"/><text x="322" y="169" font-size="22" font-weight="700" fill="#0b0e14" font-family="Segoe UI,Arial">2</text>
+    <text class="txt h" x="308" y="222">Clip</text>
+    <text class="mut s" x="308" y="250">Trim manually, or let</text><text class="mut s" x="308" y="272">AI Auto Clipper find</text><text class="mut s" x="308" y="294">loud moments.</text>
+    <path d="M490 203h34m-12-10 12 10-12 10" stroke="#22d3ee" stroke-width="4" fill="none"/>
+    <rect class="card" x="532" y="118" width="196" height="170" rx="16"/>
+    <rect x="554" y="140" width="42" height="42" rx="11" fill="url(#accent)"/><text x="568" y="169" font-size="22" font-weight="700" fill="#0b0e14" font-family="Segoe UI,Arial">3</text>
+    <text class="txt h" x="554" y="222">Filters &amp; Audio</text>
+    <text class="mut s" x="554" y="250">Captions, slow-mo,</text><text class="mut s" x="554" y="272">punch-in, color,</text><text class="mut s" x="554" y="294">volume and fades.</text>
+    <path d="M736 203h34m-12-10 12 10-12 10" stroke="#22d3ee" stroke-width="4" fill="none"/>
+    <rect class="card" x="778" y="118" width="196" height="170" rx="16"/>
+    <rect x="800" y="140" width="42" height="42" rx="11" fill="url(#accent)"/><text x="814" y="169" font-size="22" font-weight="700" fill="#0b0e14" font-family="Segoe UI,Arial">4</text>
+    <text class="txt h" x="800" y="222">Render Queue</text>
+    <text class="mut s" x="800" y="250">9:16 by default,</text><text class="mut s" x="800" y="272">16:9 optional. Preview,</text><text class="mut s" x="800" y="294">download, or ZIP.</text>
+    <path d="M982 203h34m-12-10 12 10-12 10" stroke="#22d3ee" stroke-width="4" fill="none"/>
+    <rect class="card" x="1024" y="118" width="140" height="170" rx="16"/>
+    <rect x="1044" y="140" width="42" height="42" rx="11" fill="url(#accent)"/><text x="1058" y="169" font-size="22" font-weight="700" fill="#0b0e14" font-family="Segoe UI,Arial">5</text>
+    <text class="txt h" x="1044" y="222">Post</text>
+    <text class="mut s" x="1044" y="250">Copy text from</text><text class="mut s" x="1044" y="272">posts.txt and</text><text class="mut s" x="1044" y="294">post manually.</text>
+  </g>
+</svg>

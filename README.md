@@ -1,74 +1,180 @@
-# FFmpeg Studio Local v0.5 — built by Devesh
+# FFmpeg Studio Local — built by Devesh
 
-One handy local tool to create social content on your own PC and post it
-manually. No accounts, no API keys, no subscriptions, $0.
+A local-first content studio for your own PC: clip videos manually or by
+loud-moment detection, apply filters and audio edits, render vertical clips
+for Shorts/Reels/X, generate faceless animated explainers, and post manually
+with ready-made post text.
 
-v0.5 redesign: the UI layout is based on the Gemini-provided
-`ffmpeg_studio_pro.tsx` reference design (header, left nav rail, preview
-viewport + inspector, clip deck, render queue table, CLI drawer), translated
-to plain HTML/CSS/JS and given its own identity — deep charcoal/navy,
-electric cyan-to-violet gradient accents, subtle glow on active nav/progress,
-terminal-style CLI drawer. All features below run on the same Python
-stdlib + Pillow + FFmpeg backend; nothing was converted to React/Node.
+No accounts, no API keys, no subscriptions, no cloud uploads. The dashboard
+runs only on your machine at **http://127.0.0.1:8765** and drives your local
+FFmpeg install. Python standard library + Pillow + FFmpeg — no Node, no
+build step.
 
-The dashboard has a **left navigation rail** with independent sections
-(one visible at a time); the sticky status/progress bar (% / elapsed / ETA)
-stays under the header in every section.
+![FFmpeg Studio Local dashboard overview](docs/images/dashboard-overview.svg)
 
-**Header** — **Upload Source Video** button at the top right; next to it the
-active-file pill and info chips show filename, resolution, duration, fps and
-file size (ffprobe). **FFmpeg CLI** button opens a terminal drawer: the exact
-command your current Manual range/formats/filter settings will render with,
-updating live. The command is **editable and copyable**, and **Run in
-FFmpeg** executes it against real FFmpeg with safeguards: ffmpeg binary only,
-no shell, inputs must be in `input/`, outputs are written to a fresh
-`output/cli-<timestamp>/` folder (shown in Render Queue/Gallery), absolute
-paths/traversal/shell metachars/protocols are rejected, and the UI asks for
-confirmation first. Output log and progress stream in the drawer. Editing the
-command pauses live updates (Reset to generated restores them). Note:
-text/caption overlay PNGs are generated during a Manual render, so a CLI
-command referencing `output/_overlay*.png` only runs if that file exists.
+*Dashboard illustration: header with Upload Source Video, FFmpeg CLI and Logs
+buttons; left navigation; preview with timeline; inspector with formats and
+thumbnail filmstrip; render queue with progress.*
 
-**Source preview & thumbnail picker** — preview player, **Use this frame as
-thumbnail**, plus a scrollable **filmstrip** of 12 frames sampled across the
-video; click any frame to save it as `thumbnail.jpg` (1080x1920, no text).
-Upload once — Manual Clipper, AI Auto Clipper and Filters & Audio share it.
+![Workflow: upload, clip, filters, render queue, post](docs/images/workflow.svg)
 
-**1. Manual Clipper** — trim (mm:ss), format checkboxes (9:16 default on,
-16:9 off), quality, post text, **Render clip**, **Extract audio only (MP3)**,
-**Export GIF** (max 30s). Active filter settings are summarized here.
+## Features
 
-**2. AI Auto Clipper** — **Find loud moments**, preview each suggested
-clip, tick the good ones, **Render selected clips (batch)**. Filters stay off
-here; formats/quality/comment/hashtags apply. One `posts.txt` per clip plus
-`posts-all.txt`.
+- **Manual Clipper** — trim with mm:ss in/out points, preview player with
+  waveform timeline, format checkboxes (**9:16 vertical on by default**,
+  16:9 landscape optional), 720p/1080p quality, post text, **Render clip**,
+  **Extract audio only (MP3)**, **Export GIF** (max 30 s).
+- **AI Auto Clipper** — **Find loud moments** scans the audio, previews each
+  suggested clip in place, and batch-renders the ones you tick. One combined
+  `posts.txt` per clip plus `posts-all.txt` for the batch.
+- **Filters & Audio** — speed/slow-motion (0.25x–2x, audio tempo corrected,
+  optional smooth slow-motion), volume/mute/fades/loudness normalize,
+  brightness/contrast/saturation, video fades, flip/rotate/reverse,
+  blurred-background vs crop-fill, crop/zoom, **zoom punch-in**, text
+  overlay, and **burned-in captions** (typed timed lines or an `.srt` file).
+  All optional; defaults change nothing.
+- **Faceless Explainer** — animated flowchart scenes with burned-in captions
+  and calm tutorial narration from the built-in Windows voice. No camera, no
+  recording. Optional scene planning with a **local** LLM (Ollama or a
+  Basalt/llama.cpp server on loopback; cloud endpoints are rejected).
+- **Render Queue** — every clip as a table row: name, source range, format,
+  status (queued / rendering % / done / error), size, with preview, download,
+  project ZIP, and delete actions.
+- **Gallery** — all projects in `output/`, newest first, playable previews,
+  per-file downloads, **Download all (ZIP)**.
+- **FFmpeg CLI drawer** — click **FFmpeg CLI** in the header to see the exact
+  command your current settings will run. It is editable and copyable, and
+  **Run in FFmpeg** executes it against real FFmpeg with safeguards (below).
+- **Logs sheet** — click **Logs** (next to FFmpeg CLI) to expand timestamped
+  status/job history with Copy/Clear and an error badge. Nothing clutters the
+  bottom of the page.
+- **Thumbnail filmstrip** — 12 frames sampled across the source video; click
+  one to save a clean vertical `thumbnail.jpg` (1080×1920, no text). No
+  auto-thumbnails and no burned-in headlines, by design.
+- **Sticky progress bar** — percentage, elapsed time, and ETA stay visible at
+  the top during uploads and renders.
 
-**3. Filters & Audio** — every look/sound edit in one section. Settings here
-apply when you render from Manual Clipper. All optional, defaults change
-nothing, **Reset filters** restores defaults:
-- Speed 0.25x/0.5x slow-motion, 0.75x–2x, with audio tempo correction;
-  optional smooth slow-motion (frame interpolation, slow render)
-- Volume slider, mute, audio fade in/out, loudness normalize
-- Video fade in/out; brightness/contrast/saturation sliders
-- Flip horizontal, rotate 90°, reverse (slow on long clips)
-- Vertical fill: blurred background or crop/fill, crop/zoom slider
-- Zoom punch-in: factor (1.0–2.0), start time, duration — smooth ease in/out
-- Text overlay: text, top/center/bottom, size (off unless you type text)
-- Captions burned in: type lines as `start-end text` (seconds or mm:ss,
-  relative to clip start) or upload an `.srt` file (source-video times).
-  No auto-transcription.
+## Requirements
 
-**4. Faceless Explainer** — see below.
+| Requirement | Notes |
+|---|---|
+| Windows 10/11 | Primary target; narration uses the built-in Windows voice |
+| Python 3.11+ | `python --version` to check |
+| FFmpeg (essentials build is enough) | Must include `ffmpeg` and `ffprobe` on PATH |
+| Pillow | Only Python dependency, installed into the venv |
 
-**5. Render Queue** — table of clips queued/rendered (#, name, source range,
-format, status queued/rendering %/done/error, size when done) with actions:
-▶ preview (plays in a modal), ⬇ download the clip, **ZIP** download the whole
-project, 🗑 delete that clip's output folder (asks first, cannot be undone).
-Manual renders, AI batch selections, MP3/GIF and explainers add rows; on load
-the queue is rebuilt from the `output/` folder.
+A GPU is not required: encoding is CPU `libx264`. 720p is the fast default;
+switch to 1080p for final renders.
 
-**6. Gallery** — every project in `output/`, newest first, playable previews,
-per-file downloads, **Download all (ZIP)** per project.
+## Install
+
+### Option A — `install.bat` (simplest)
+
+1. Clone or download this repo, e.g. to `D:\SOFTWARE\FFMPEG\local-content-studio`.
+2. Double-click **`install.bat`**. It checks for Python and FFmpeg (installs
+   them via winget if missing — if it does, close the window and run it again
+   so Windows picks up the new PATH), creates the `ffmpeg_env` environment,
+   and installs Pillow.
+3. Double-click **`start.bat`** and open **http://127.0.0.1:8765**.
+
+### Option B — manual setup (Lord's layout)
+
+FFmpeg installed manually (e.g. the gyan.dev
+`ffmpeg-release-essentials.zip` extracted to `D:\SOFTWARE\FFMPEG\`, with
+`D:\SOFTWARE\FFMPEG\bin` added to PATH), the studio folder beside it, and the
+Python environment as a **sibling** folder:
+
+```
+D:\SOFTWARE\FFMPEG\
+  bin\                    ffmpeg.exe, ffprobe.exe, ffplay.exe
+  ffmpeg_env\             Python venv (sibling of the studio)
+  local-content-studio\   this repo
+```
+
+Terminal: **Windows PowerShell (normal, not Administrator)**.
+
+```powershell
+cd D:\SOFTWARE\FFMPEG
+python -m venv ffmpeg_env
+.\ffmpeg_env\Scripts\Activate.ps1
+pip install -r .\local-content-studio\requirements.txt
+ffmpeg -version          # verify FFmpeg is on PATH
+```
+
+If PowerShell blocks `Activate.ps1` (execution policy), run once:
+`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, then activate again.
+
+A `.venv` folder inside the studio folder also works. `start.bat` looks for,
+in order: `.venv\`, `ffmpeg_env\` inside the folder, then `..\ffmpeg_env\`
+(one level up, the sibling layout) — and prints which Python it picked.
+
+## Run
+
+Double-click **`start.bat`**, then open **http://127.0.0.1:8765**.
+Stop with **Ctrl+C** in the studio window.
+
+Or from PowerShell (venv activated):
+
+```powershell
+cd D:\SOFTWARE\FFMPEG\local-content-studio
+python app.py serve
+```
+
+Uploads land in `input\`; renders land in `output\<source-name>-<timestamp>\`.
+After updating the code (`git pull`), restart the studio and refresh the
+browser with **Ctrl+F5**. Keep your `input\`, `output\`, and `ffmpeg_env`
+folders — updates never need them deleted.
+
+## Usage
+
+Upload once with **Upload Source Video** in the header — Manual Clipper,
+AI Auto Clipper, and Filters & Audio share the same source. The header shows
+filename, resolution, duration, fps, and size (via ffprobe).
+
+### Manual Clipper
+
+1. Scrub the preview, set in/out (mm:ss), pick formats — 9:16 for
+   Shorts/Reels/X, add 16:9 only when you need landscape.
+2. Optionally pick a thumbnail frame from the filmstrip.
+3. Add comment/credit/hashtags for `posts.txt`, then **Render clip**.
+   Or use **Extract audio only (MP3)** / **Export GIF** instead.
+
+### AI Auto Clipper
+
+1. **Find loud moments** — audio-spike detection suggests clip ranges.
+2. Preview each suggestion, adjust start/end, tick the good ones.
+3. **Render selected clips (batch)**. Progress shows clip *i* of *n* with
+   percentage and ETA in the sticky bar and Render Queue.
+
+Detection finds *loud* moments, not funny ones — you still pick.
+
+### Filters & Audio
+
+Set any look/sound edits here; they apply when you render from Manual
+Clipper. Captions: type lines as `start-end text` (seconds or mm:ss,
+relative to clip start) or upload an `.srt` (source-video times). There is
+no auto-transcription. **Reset filters** restores defaults.
+
+### Faceless Explainer
+
+Give it a title and scenes (heading + narration + flowchart nodes), or
+generate a scene plan with your local model, review/edit the JSON, then
+render. Outputs 16:9 and 9:16 MP4s, thumbnail, script, and post text.
+Start from `sample-explainer.json` ("How to Build a PC").
+
+Local model setup: run Ollama (`ollama pull qwen3:8b`, `ollama serve`) and
+use preset **Ollama** (`http://127.0.0.1:11434/v1`), or point the
+**Basalt / llama.cpp** preset at your loopback server
+(e.g. `http://127.0.0.1:8081/v1`). Save, **Test connection**, generate,
+review — nothing renders until you click Render. If your server needs an API
+key it is stored only in `config.json` on your PC; never share that file.
+
+### Render Queue & Gallery
+
+Queue rows preview, download, ZIP, or delete individual clips; the queue
+rebuilds from `output/` on load. Gallery lists whole projects with
+**Download all (ZIP)**. Post manually: copy your section from `posts.txt`
+(or `posts-all.txt`), attach the matching MP4.
 
 Batch output layout:
 
@@ -80,204 +186,94 @@ output/<source-name>-<timestamp>/
   manifest.json
 ```
 
-Clips are named by source filename + clip number + timestamps, e.g.
-`my-stream clip 1 (0:20-0:30)`.
+### FFmpeg CLI drawer
 
-**Faceless animated explainer:** give it a title and scenes
-(heading + narration + flowchart nodes). It renders animated diagram scenes
-(boxes and arrows appearing step by step), burned-in captions, and narration
-using Windows' built-in voice in a **calm tutorial style** (slower pace) — no camera, no recording. Outputs 16:9 and
-9:16 MP4s, thumbnail, script, and post text.
+The drawer shows the exact generated command, updating live as you change
+range/formats/filters. Edit it, copy it, or **Run in FFmpeg** after the
+confirmation prompt; output and progress stream in the drawer and the job
+appears in the Render Queue.
 
-**Not yet (phase 2):** live YouTube/Kick watching and auto-detection
-during a stream. v0.1 works on local files. That is deliberate: prove the
-clip + batch + gallery loop first, then add the live watcher.
+Safeguards, enforced server-side: FFmpeg binary only, **no shell**, inputs
+must exist under `input/`, outputs are written to a fresh
+`output/cli-<timestamp>/` folder, and absolute paths, traversal, shell
+metacharacters, protocols, and file-reading filters are rejected with a
+clear error. Note: text/caption overlay PNGs are generated during a Manual
+render, so a CLI command referencing `output/_overlay*.png` only runs if
+that file exists.
+
+### Command line (optional, same engine)
+
+```powershell
+python app.py explainer sample-explainer.json
+python app.py clip --input input\my-stream.mp4 --start 120 --end 165 `
+  --comment "Watch till the end." --hashtags "gaming clips"
+python app.py spikes --input input\my-stream.mp4
+python app.py llm-test
+python app.py plan "How to build a PC"
+```
+
+## Privacy & security
+
+![Local-only architecture: browser UI, Python server on 127.0.0.1, FFmpeg and optional local LLM](docs/images/architecture.svg)
+
+- The server binds **127.0.0.1 only** — reachable from this PC, not your
+  LAN, not the internet. Do not port-forward it; do not change the bind
+  address.
+- No secrets, no logins, no telemetry; nothing leaves the machine. The
+  explainer planner accepts loopback LLM endpoints only.
+- Verify while it runs (PowerShell): `netstat -ano | findstr 8765` should
+  show `127.0.0.1:8765` and nothing like `0.0.0.0:8765`.
 
 **Rights note:** only clip content you recorded or have permission to reuse.
 Adding commentary does not by itself make reposting someone else's stream
 copyright-safe.
 
-## Security shape (non-negotiable)
-
-- Server binds **127.0.0.1 only** — reachable from this PC, not your LAN,
-  not the internet. Do not port-forward it, do not change the bind address.
-- No secrets, no logins, nothing leaves the machine.
-- Verify while it runs (PowerShell): `netstat -ano | findstr 8765`
-  should show `127.0.0.1:8765` and nothing like `0.0.0.0:8765`.
-
-## Setup on Windows (once) — easiest way
-
-Unzip `local-content-studio.zip` (e.g. to `D:\LocalContentStudio`), open the
-`local-content-studio` folder, and **double-click `install.bat`**. It checks
-for Python 3.12 and FFmpeg (installs them via winget if missing — if it does,
-close the window and double-click `install.bat` again so Windows picks up the
-new PATH), creates the `ffmpeg_env` environment in the folder, and installs Pillow.
-When it says "Install complete", double-click **`start.bat`** and open
-**http://127.0.0.1:8765**. That is the whole setup — no terminal needed.
-
-The manual PowerShell equivalent is below, if you prefer it.
-
-Terminal: **Windows PowerShell (normal, not Administrator)** for steps 2–4.
-Step 1 may prompt for admin approval — that is winget installing software.
-
-```powershell
-# 1) Prerequisites (skip any already installed)
-winget install Python.Python.3.12
-winget install Gyan.FFmpeg
-```
-
-Close and reopen PowerShell, then verify:
-
-```powershell
-python --version    # Python 3.12.x
-ffmpeg -version     # ffmpeg version 7.x or newer
-```
-
-```powershell
-# 2) Unzip local-content-studio.zip to D:\LocalContentStudio, then:
-cd D:\LocalContentStudio
-python -m venv ffmpeg_env
-.\ffmpeg_env\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-If PowerShell blocks `Activate.ps1` (execution policy), run once:
-`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, then activate again.
-
-## Run it (every time)
-
-Terminal: **Windows PowerShell (normal)**, working directory
-`D:\LocalContentStudio`, venv activated:
-
-```powershell
-cd D:\LocalContentStudio
-.\ffmpeg_env\Scripts\Activate.ps1
-python app.py serve
-```
-
-Then open **http://127.0.0.1:8765** in your browser.
-Stop it with **Ctrl+C** in that PowerShell window.
-(Or double-click `start.bat` after setup — same thing.)
-
-Outputs land in `output\<source-name>-<timestamp>\`. Inputs you upload land
-in `input\`. Post manually: copy your section from `posts.txt` (or
-`posts-all.txt` for a batch), attach the matching MP4. Or grab everything
-with **Download all (ZIP)** in the Gallery.
-
-## Command line (optional, same engine)
-
-Terminal: PowerShell, venv activated, in `D:\LocalContentStudio`:
-
-```powershell
-# Explainer from the included sample
-python app.py explainer sample-explainer.json
-
-# Clip package from a local file
-python app.py clip --input input\my-stream.mp4 --start 120 --end 165 `
-  --comment "Watch till the end." --hashtags "gaming clips"
-
-# Loud-moment suggestions for a file
-python app.py spikes --input input\my-stream.mp4
-```
-
-
-## Plan explainers with your local model (reusable, no Jarvis needed)
-
-The dashboard can turn a topic into editable scenes using a model running on
-your own PC. Loopback endpoints only — the tool rejects cloud URLs by design.
-If no model is running, nothing breaks: edit the scene JSON manually or start
-from `sample-explainer.json` (the "How to Build a PC" sample).
-
-### Option A — Ollama (simplest)
-
-Terminal: **Windows PowerShell (normal)**:
-
-```powershell
-winget install Ollama.Ollama
-ollama pull qwen3:8b
-ollama serve
-```
-
-Leave `ollama serve` running in that window. In the dashboard explainer card:
-preset **Ollama**, endpoint `http://127.0.0.1:11434/v1`, model `qwen3:8b`,
-click **Save settings**, then **Test connection**. Type a topic, click
-**Generate scene plan**, review/edit the scenes that appear, then render.
-Any Ollama model works — type its exact name (check with `ollama list`).
-
-### Option B — Your Basalt / llama.cpp server
-
-Start your local server bound to loopback with its OpenAI-compatible API
-(e.g. `http://127.0.0.1:8081/v1`), then in the dashboard choose preset
-**Basalt / llama.cpp**, set the model name to exactly what your server
-reports (e.g. your Qwen3.8-Flash-Next build), Save, Test connection.
-If your server requires an API key, paste it in the key field: it is stored
-only in `config.json` in this folder on your PC. **Never share config.json.**
-No key is needed for Ollama.
-
-### What the planner does
-
-It sends your topic with a built-in prompt template: 5–7 scenes,
-definitions-first, calm tutorial narration, 3–6 flowchart nodes per scene.
-The result lands in the editable JSON box — **nothing renders until you
-click Render**, so you always review the script first. Command line version
-(PowerShell, venv activated): `python app.py llm-test` and
-`python app.py plan "How to build a PC"` (writes `explainer-plan.json`).
-
-## Explainer input format
-
-See `sample-explainer.json` — the editable "How to Build a PC" sample (budget → parts → compatibility → assembly → airflow → first boot). Change any text and re-render. Each scene: `heading` (big on screen),
-`narration` (spoken + burned in as captions), `nodes` (flowchart boxes,
-max 6, appear one by one). 4–6 scenes ≈ 45–75 seconds. Keep narration
-sentences short; the built-in Windows voice sounds best that way.
-
-## Honest limits
-
-- **TTS quality:** Windows SAPI voices are clear but robotic. Upgrade path
-  later: Piper (free, local, much better voices) — not bundled in v0.1.
-- **GPU:** v0.2 encodes with CPU (libx264). Your 5070 Ti is not required;
-  a 60s clip renders in well under a minute on your Ryzen. NVENC encoding
-  is a possible v0.2 speed-up.
-- **720p default** for speed; switch to 1080p in the dashboard for final
-  renders.
-- Renders run one at a time in the background (batch clips sequentially);
-  the dashboard polls status and shows "Clip i of n" progress.
-- No automatic thumbnails and no burned-in headlines, by design. Use the
-  frame picker for a clean `thumbnail.jpg`, or make thumbnails with AI later.
-- Audio-spike detection finds loud moments, not funny ones. You still pick.
-
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
-| `ffmpeg not found` | Reopen PowerShell after winget install; restart PC if PATH still stale. |
-| Port 8765 busy | Another copy is running. Ctrl+C it, or close that window. |
+| `ConnectionResetError [WinError 10054]` / `KeyboardInterrupt` when stopping | Harmless. Ctrl+C stops the server; the browser closing its connection mid-transfer logs this. Your files are fine — start again with `start.bat`. |
+| `ffmpeg not found` | Reopen PowerShell after installing FFmpeg so PATH refreshes; verify `ffmpeg -version`. Check `bin\` is on PATH in the manual layout. |
+| Python environment not found | `start.bat` prints what it looked for: create `ffmpeg_env` (sibling or inside) or `.venv`, per Install. |
+| Port 8765 busy | Another copy of the studio is running. Ctrl+C it, or close that window. |
+| Upload does nothing / rejected | Only mp4/mov/mkv/webm/m4v, max 4 GB. Check the **Logs** sheet for the exact error. |
+| Page won't load | Confirm the studio window still shows the server running and the URL is exactly `http://127.0.0.1:8765`; hard-refresh with Ctrl+F5 after updates. |
 | No narration audio | Check Windows Settings → Time & language → Speech has a voice installed; captions still render regardless. |
-| Upload rejected | Only mp4/mov/mkv/webm/m4v, max 4 GB. |
-| Page won't load | Confirm the PowerShell window still shows the server running and the URL is exactly `http://127.0.0.1:8765`. |
+| Slow render | Use 720p, 9:16 only, and avoid smooth slow-motion/reverse on long clips — those are the expensive effects. |
 
 ## Project structure
 
 ```
 app.py                  thin entry point (python app.py serve)
+start.bat               launcher (finds .venv / ffmpeg_env, sibling-aware)
+install.bat             one-time setup helper
+ffmpeg-recipes.ps1      standalone PowerShell FFmpeg recipes
+sample-explainer.json   "How to Build a PC" explainer sample
+config.example.json     local-LLM endpoint/model template
+docs/images/            README illustrations (SVG)
 studio/
-  util.py               paths + shared helpers
-  audio.py              loud-moment (audio spike) detection
-  clip.py               clip package, batch render, thumbnail frame grab
-  explainer.py          faceless animated explainer + PC-build sample
-  llm.py                local-LLM planner (loopback endpoints only)
-  dashboard.py          web UI (Gemini-reference layout, own theme)
-  effects.py            manual filters/audio/captions/punch-in, MP3/GIF
-  clirun.py             safeguarded FFmpeg CLI drawer runner
+  dashboard.py          web UI (header, nav, drawers, queue, gallery)
   server.py             loopback-only HTTP server (127.0.0.1:8765)
+  clip.py               clip package, batch render, thumbnail grab
+  effects.py            filters/audio/captions/punch-in, MP3/GIF
+  audio.py              loud-moment (audio spike) detection
+  explainer.py          faceless animated explainer renderer
+  llm.py                local-LLM planner (loopback endpoints only)
+  clirun.py             safeguarded FFmpeg CLI drawer runner
   cli.py                command-line commands
+  util.py               paths + shared helpers
 input/  output/         your videos in, rendered projects out
 ```
 
-## Updating (any version)
+## Roadmap
 
-Replace the **contents** of your `local-content-studio` folder with the new
-zip's contents (now including the `studio\` folder). Keep your existing
-`input\` and `output\` folders and your sibling `ffmpeg_env` untouched —
-do not delete them. Then double-click `start.bat` as before and refresh the
-dashboard with Ctrl+F5.
+- **Phase 2:** live YouTube/Kick watching with near-real-time moment
+  detection during a stream. Deliberately not in v0.5: prove the
+  clip + batch + queue loop on local files first.
+- Better narration voices (e.g. Piper, free and local) to replace the
+  robotic Windows SAPI voice.
+- Optional NVENC hardware encoding for faster renders.
+
+## License
+
+See [LICENSE](LICENSE).
